@@ -1,0 +1,35 @@
+{
+  "name": "Tab Graph Navigator",
+  "description": "Builds a branching graph of your browsing session and lets you jump between nodes.",
+  "version": "0.1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tab Graph Navigator"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["graph.html", "graph.js", "d3.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
